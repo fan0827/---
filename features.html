@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<link rel="icon" href="./logo.png" type="image/png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能詳細說明 | 合作系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <style>
+        .nav-active {
+            background-color: white;
+            color: #2563eb;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .dark .nav-active { background-color: #2563eb; color: white; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <nav class="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
+                    <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-lg">
+                </div>
+                <span class="font-black text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-300">
+                    合作系統
+                </span>
+            </div>
+
+           <div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+                <a href="index.html" class="px-5 py-2 rounded-full nav-link">首頁</a>
+                <a href="features.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-active nav-link">功能</a>
+                <a href="https://status.lurl.xx.kg/" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">狀態</a>
+                <a href="privacy.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">隱私權政策</a>
+                <a href="terms.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">服務條款</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://discord.com/oauth2/authorize?client_id=1296413188014739496" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold hover:scale-105 active:scale-95 transition-all text-sm">
+                    邀請機器人
+                </a>
+                <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-24 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-6">什麼是 <strong>合作系統</strong>？</h1>
+            <p class="text-xl text-slate-600 dark:text-slate-400 leading-relaxed">
+                這是一款專為 Discord 管理者設計的 <strong>自動化協作中樞</strong>。
+                我們的目標是將原本繁雜的「合作頻道創建」、「頻道類別設定」與「身分組給予」流程完全自動化，讓您能專注於社群成長，而非瑣碎的設置。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-24">
+        
+        <div class="mb-20">
+            <h2 class="text-3xl font-black mb-12 text-center">核心功能</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6">📂</div>
+                    <h3 class="text-xl font-bold mb-4">自動化類別歸納</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">當您執行指令時，系統會自動將頻道移動至預設的合作類別中，保持伺服器清爽整齊。</p>
+                </div>
+                <div class="p-8 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800">
+                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🔨</div>
+                    <h3 class="text-xl font-bold mb-4">頻道即時構建</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">輸入指令即刻生成合作頻道，並自動同步類別權限，免去手動設定的煩惱。</p>
+                </div>
+                <div class="p-8 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🎖️</div>
+                    <h3 class="text-xl font-bold mb-4">精準身分指派</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">設定合作身分組後，機器人會在合作建立的瞬間為合作負責人掛上身分組，確保權限即時生效。</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-slate-200 dark:border-slate-800 mb-20">
+
+        <div class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-black mb-4">指令手冊</h2>
+                <p class="text-slate-500">所有指令皆支援 Slash Command (/) 啟動</p>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50">
+                            <th class="p-6 font-black text-sm uppercase tracking-widest">指令</th>
+                            <th class="p-6 font-black text-sm uppercase tracking-widest">用途說明</th>
+                            <th class="p-6 font-black text-sm uppercase tracking-widest">權限要求</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tr>
+                            <td class="p-6"><code class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 px-3 py-1.5 rounded-lg font-bold">/合作頻道創建</code></td>
+                            <td class="p-6 text-slate-600 dark:text-slate-400">在指定類別下快速建立合作專用頻道，並套用預設權限。</td>
+                            <td class="p-6"><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">管理頻道</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-6"><code class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 px-3 py-1.5 rounded-lg font-bold">/合作身分組設置</code></td>
+                            <td class="p-6 text-slate-600 dark:text-slate-400">設定當合作建立時，系統應自動指派給負責人的身分組。</td>
+                            <td class="p-6"><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">管理身分組</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-6"><code class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 px-3 py-1.5 rounded-lg font-bold">/合作類別設置</code></td>
+                            <td class="p-6 text-slate-600 dark:text-slate-400">定義所有新合作頻道並自動收納至設定的分類下。</td>
+                            <td class="p-6"><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">管理伺服器</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-6"><code class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 px-3 py-1.5 rounded-lg font-bold">/支援伺服器</code></td>
+                            <td class="p-6 text-slate-600 dark:text-slate-400">顯示加入支援伺服器的連結。</td>
+                            <td class="p-6"><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">支援</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-2 mb-8">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold"><img src="logo.png" alt="logo" class="rounded-lg"></div>
+                <span class="font-black text-xl tracking-tight dark:text-white uppercase">合作系統 COOP.SYS</span>
+            </div>
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                &copy; Copyright 2026 合作系統 COOP.SYS 版權所有。
+            </p>
+            <div class="mt-6 flex justify-center space-x-8 text-sm font-bold text-slate-400">
+                <a href="https://lurl.xx.kg/privacy" class="hover:text-blue-600 transition">隱私政策</a>
+                <a href="https://lurl.xx.kg/terms" class="hover:text-blue-600 transition">服務條款</a>
+                <a href="https://discord.gg/KDNwUNUqg8" class="hover:text-blue-600 transition">聯絡支援</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+
+        function updateIcon() {
+            icon.innerText = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        updateIcon();
+
+        btn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+            updateIcon();
+        });
+    </script>
+</body>
+</html>

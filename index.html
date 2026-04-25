@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<link rel="icon" href="./logo.png" type="image/png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁 | 合作系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // 初始化主題檢查
+        tailwind.config = { darkMode: 'class' };
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <style>
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 70%; }
+        }
+        .animate-progress {
+            animation: progress 2s ease-out forwards;
+        }
+        .nav-active {
+            background-color: white;
+            color: #2563eb;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .dark .nav-active {
+            background-color: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <nav class="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
+                    <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-lg">
+                </div>
+                <span class="font-black text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-300">
+                    合作系統
+                </span>
+            </div>
+
+           <div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+                <a href="index.html" class="px-5 py-2 rounded-full nav-active nav-link">首頁</a>
+                <a href="features.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">功能</a>
+                <a href="https://status.lurl.xx.kg/" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">狀態</a>
+                <a href="privacy.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">隱私權政策</a>
+                <a href="terms.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">服務條款</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://discord.com/oauth2/authorize?client_id=1296413188014739496" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold hover:scale-105 active:scale-95 transition-all text-sm">
+                    邀請機器人
+                </a>
+                <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-20 md:py-32 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="text-left space-y-8 animate-in fade-in slide-in-from-left duration-700">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-sm font-bold border border-blue-100 dark:border-blue-800">
+                    🚀 現已支援多個公開伺服器串聯
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                    讓伺服器合作<br/>
+                    <span class="text-blue-600 dark:text-blue-500">變得簡單高效</span>
+                </h1>
+                <p class="text-xl text-slate-500 dark:text-slate-400 leading-relaxed max-w-lg">
+                    打破社群隔閡，合作系統提供最強大的自動化協作工具，讓多個伺服器合作處理快速，資訊不再斷層。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="features.html" class="px-8 py-4 rounded-2xl bg-blue-600 text-white font-black text-center hover:bg-blue-700 hover:shadow-2xl hover:shadow-blue-500/30 transition-all">
+                        了解功能詳情
+                    </a>
+                    <a href="https://discord.gg/KDNwUNUqg8" class="px-8 py-4 rounded-2xl border border-slate-200 dark:border-slate-800 font-bold text-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                        加入官方伺服器
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block animate-in fade-in zoom-in duration-1000">
+                <div class="absolute -inset-4 bg-gradient-to-tr from-blue-500 to-indigo-500 rounded-[2rem] blur-2xl opacity-20 animate-pulse"></div>
+                <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] p-8 shadow-2xl">
+                    <div class="space-y-4 font-mono text-sm">
+                        <div class="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            <div class="flex-grow"></div>
+                            <div class="text-xs text-slate-400 uppercase">coop_system.exe</div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-blue-500">> 初始化合作系統...</p>
+                            <p class="text-green-500 text-xs">● 已成功連線至核心節點</p>
+                            <p class="text-slate-400 italic">正在處理合作頻道創建...</p>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full w-2/3 animate-progress"></div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-4">// 目前狀態：穩定運行中</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center font-bold">
+                <div>
+                    <div class="text-4xl text-blue-600 mb-2 font-black">100+</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">支援伺服器</div>
+                </div>
+                <div>
+                    <div class="text-4xl text-blue-600 mb-2 font-black">20k+</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">所有伺服器總人數</div>
+                </div>
+                <div>
+                    <div class="text-4xl text-blue-600 mb-2 font-black">99.9%</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">連線穩定度</div>
+                </div>
+                <div>
+                    <div class="text-4xl text-blue-600 mb-2 font-black">24/7</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">服務時段</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 uppercase tracking-tighter">為什麼選擇我們？</h2>
+                <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group p-10 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-2 text-left">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition-transform">🌐</div>
+                    <h3 class="text-xl font-bold mb-3">處理效率提升</h3>
+                    <p class="text-slate-500 dark:text-slate-400">簡單人性化指令，讓合作變得簡單，讓處理速度提升不再手忙腳亂創建合作頻道</p>
+                </div>
+
+                <div class="group p-10 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-2 text-left">
+                    <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition-transform">🛡️</div>
+                    <h3 class="text-xl font-bold mb-3">極致安全性</h3>
+                    <p class="text-slate-500 dark:text-slate-400">多層加密技術，不洩漏任何有關用戶伺服器的隱私資訊(如頻道名稱、成員列表等)</p>
+                </div>
+
+                <div class="group p-10 bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-2 text-left">
+                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition-transform">📊</div>
+                    <h3 class="text-xl font-bold mb-3">後台儀表板(尚未開發)</h3>
+                    <p class="text-slate-500 dark:text-slate-400">直觀的檢視當月合作頻率，隨時查看伺服器的合作率與合作人數。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="relative bg-gradient-to-br from-blue-600 to-indigo-800 rounded-[3rem] p-12 md:p-20 overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="relative z-10 space-y-8">
+                    <h2 class="text-4xl md:text-6xl font-black text-white leading-tight">
+                        準備好開啟<br/>全新的合作模式？
+                    </h2>
+                    <p class="text-blue-100 text-lg max-w-xl mx-auto font-medium">
+                        立即邀請機器人加入您的伺服器，體驗為合作而生的自動化系統。
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="https://discord.com/oauth2/authorize?client_id=1296413188014739496" class="w-full sm:w-auto px-12 py-5 bg-white text-blue-600 font-black rounded-2xl hover:bg-blue-50 transition-colors shadow-lg active:scale-95">
+                            邀請機器人
+                        </a>
+                        <a href="https://discord.gg/KDNwUNUqg8" class="w-full sm:w-auto px-12 py-5 bg-blue-700/40 text-white border border-blue-400/30 font-bold rounded-2xl hover:bg-blue-700/60 transition-colors">
+                            加入官方伺服器
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-2 mb-8">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold"><img src="logo.png" alt="logo" class="rounded-lg"></div>
+                <span class="font-black text-xl tracking-tight dark:text-white uppercase">合作系統 COOP.SYS</span>
+            </div>
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                &copy; Copyright 2026 合作系統 COOP.SYS 版權所有。
+            </p>
+            <div class="mt-6 flex justify-center space-x-8 text-sm font-bold text-slate-400">
+                <a href="https://lurl.xx.kg/privacy" class="hover:text-blue-600 transition">隱私政策</a>
+                <a href="https://lurl.xx.kg/terms" class="hover:text-blue-600 transition">服務條款</a>
+                <a href="https://discord.gg/KDNwUNUqg8" class="hover:text-blue-600 transition">聯絡支援</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+
+        function updateIcon() {
+            icon.innerText = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        updateIcon();
+
+        btn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+            updateIcon();
+        });
+    </script>
+</body>
+</html>

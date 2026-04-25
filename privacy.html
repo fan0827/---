@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<link rel="icon" href="./logo.png" type="image/png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隱私權政策 | COLLAB.SYS 合作系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <style>
+        .nav-active {
+            background-color: white;
+            color: #2563eb;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .dark .nav-active { background-color: #2563eb; color: white; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <nav class="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
+                    <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-lg">
+                </div>
+                <span class="font-black text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-300">
+                    合作系統
+                </span>
+            </div>
+
+           <div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+                <a href="index.html" class="px-5 py-2 rounded-full nav-link">首頁</a>
+                <a href="features.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">功能</a>
+                <a href="https://status.lurl.xx.kg/" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">狀態</a>
+                <a href="privacy.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-active nav-link">隱私權政策</a>
+                <a href="terms.html" class="px-5 py-2 rounded-full hover:text-blue-600 dark:hover:text-blue-400 font-medium nav-link">服務條款</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://discord.com/oauth2/authorize?client_id=1296413188014739496" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold hover:scale-105 active:scale-95 transition-all text-sm">
+                    邀請機器人
+                </a>
+                <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-black mb-4">隱私權政策</h1>
+                <div class="w-20 h-1.5 bg-blue-600 rounded-full mb-6"></div>
+                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-lg">
+                    感謝您使用本機器人合作系統。我們深知隱私對伺服器管理者的重要性，本政策將說明我們如何處理涉及 <code class="bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded text-blue-600">/合作</code> 系列指令的數據。
+                </p>
+            </div>
+
+            <div class="space-y-12">
+                
+                <section>
+                    <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4 mb-6">1. 數據收集與存取範圍</h2>
+                    <div class="grid gap-4">
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                            <ul class="list-disc pl-5 space-y-4 text-slate-600 dark:text-slate-400">
+                                <li><strong>身分組與頻道資訊：</strong> 當您執行 <code class="text-blue-500 font-mono">/合作身分組設置</code> 與 <code class="text-blue-500 font-mono">/合作類別設置</code> 時，機器人會紀錄您指定的 Role ID 與 Category ID。</li>
+                                <li><strong>管理操作紀錄：</strong> 為了確保自動化執行的準確性，我們會記錄頻道創建時間及受贈身分組的用戶 ID。</li>
+                                <li><strong>權限狀態：</strong> 機器人會讀取伺服器的頻道列表，以確保 <code class="text-blue-500 font-mono">/合作頻道創建</code> 指令能正確將頻道歸類。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4 mb-6">2. 數據使用目的</h2>
+                    <p class="mb-4">我們收集上述資訊僅為了執行以下自動化功能：</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border border-blue-100 dark:border-blue-800">
+                            <span class="block font-bold text-blue-600 mb-1 font-mono">自動化歸類</span>
+                            自動將新創建的合作頻道移動至指定類別。
+                        </div>
+                        <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border border-blue-100 dark:border-blue-800">
+                            <span class="block font-bold text-blue-600 mb-1 font-mono">權限指派</span>
+                            自動為特定的合作負責人指派對應的身分組。
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4 mb-6">3. 數據安全與第三方限制</h2>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm">
+                        <p class="text-slate-600 dark:text-slate-400 leading-loose text-lg">
+                            機器人 <strong class="text-slate-900 dark:text-white underline decoration-blue-500">不會主動讀取</strong> 合作頻道內的聊天內容。所有設置資訊（如類別 ID）僅儲存於加密資料庫，且絕不會分享給其他伺服器或第三方機構。
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4 mb-6">4. 數據撤銷</h2>
+                    <p class="leading-relaxed">
+                        當機器人移出伺服器時，我們將在 <span class="font-bold text-blue-600">30 天內</span> 自動清除該伺服器的所有設置紀錄。您亦可透過官方支援伺服器申請立即手動刪除。
+                    </p>
+                </section>
+
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-slate-200 dark:border-slate-800 text-slate-500 text-sm text-center">
+                最後更新日期：2026年4月26日
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-2 mb-8">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold"><img src="logo.png" alt="logo" class="rounded-lg"></div>
+                <span class="font-black text-xl tracking-tight dark:text-white uppercase">合作系統 COOP.SYS</span>
+            </div>
+            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                &copy; Copyright 2026 合作系統 COOP.SYS 版權所有。
+            </p>
+            <div class="mt-6 flex justify-center space-x-8 text-sm font-bold text-slate-400">
+                <a href="https://lurl.xx.kg/privacy" class="hover:text-blue-600 transition">隱私政策</a>
+                <a href="https://lurl.xx.kg/terms" class="hover:text-blue-600 transition">服務條款</a>
+                <a href="https://discord.gg/KDNwUNUqg8" class="hover:text-blue-600 transition">聯絡支援</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+
+        function updateIcon() {
+            icon.innerText = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        updateIcon();
+
+        btn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+            updateIcon();
+        });
+    </script>
+</body>
+</html>
